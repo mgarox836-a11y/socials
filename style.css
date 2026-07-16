@@ -1,0 +1,420 @@
+/* ==========================================================================
+   🎨 CYBERPUNK PORTFOLIO STYLE SYSTEM
+   Based on readme.md Design Specifications
+   ========================================================================== */
+
+/* --- Custom Properties & Skema Warna --- */
+:root {
+    --bg-primary: #08020d;             /* Hitam pekat dengan tint ungu gelap */
+    --text-accent-primary: #ffe89c;    /* Kuning pastel/emas lembut */
+    --text-accent-secondary: #ff69b4;  /* Merah muda/pink neon */
+    --text-body: #d1d1d6;              /* Abu-abu lebih terang untuk kontras */
+
+    /* Interactive Button Gradients & Glows */
+    --btn-grad-start: #3b074a;         /* Ungu tua royal start */
+    --btn-grad-end: #12021a;           /* Ungu tua royal end */
+    --neon-pink-glow: rgba(255, 105, 180, 0.4);
+    --neon-gold-glow: rgba(255, 232, 156, 0.3);
+    --neon-purple-glow: rgba(141, 14, 186, 0.5);
+
+    /* Font families */
+    --font-heading: 'Google Sans', 'Orbitron', 'Rajdhani', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* --- Base Reset --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-body);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    padding: 20px;
+}
+
+/* --- Background Canvas & Effects --- */
+#constellation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Radial Glow Backdrops */
+.radial-glow {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(59, 7, 74, 0.25) 0%, rgba(8, 2, 13, 0) 70%);
+    z-index: 2;
+    pointer-events: none;
+    border-radius: 50%;
+    animation: glowPulse 8s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+/* --- Profile Card Container (Glassmorphism) --- */
+.profile-card {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 440px;
+    background: rgba(13, 5, 22, 0.7);
+    border: 1px solid rgba(255, 105, 180, 0.15); /* Thin transparent borders */
+    backdrop-filter: blur(16px) saturate(130%);
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    border-radius: 24px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        0 0 30px rgba(59, 7, 74, 0.15);
+    overflow: hidden;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.profile-card:hover {
+    border-color: rgba(255, 105, 180, 0.3);
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.7),
+        0 0 40px rgba(255, 105, 180, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Subtly animated decorative border glow */
+.glow-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #ff69b4, #ffe89c, #ff69b4);
+    background-size: 200% auto;
+    animation: borderGlowFlow 6s linear infinite, float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes borderGlowFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Avatar & Header Section --- */
+.profile-header {
+    margin-bottom: 30px;
+}
+
+.avatar-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px auto;
+}
+
+.avatar-glow {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    background: radial-gradient(circle, rgba(255, 105, 180, 0.3) 0%, rgba(255, 232, 156, 0.1) 60%, rgba(8, 2, 13, 0) 100%);
+    border-radius: 50%;
+    z-index: 1;
+    animation: avatarPulse 4s ease-in-out infinite alternate;
+}
+
+.avatar-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--bg-primary);
+}
+
+.avatar-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.avatar-core {
+    animation: corePulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes avatarPulse {
+    0% { transform: scale(1.0); opacity: 0.7; }
+    100% { transform: scale(1.12); opacity: 1; }
+}
+
+@keyframes corePulse {
+    0% { r: 3.5; opacity: 0.6; fill: #ffe89c; }
+    100% { r: 5; opacity: 1; fill: #ff69b4; }
+}
+
+/* Typography Headings */
+.profile-name:hover {
+    animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both;
+}
+
+@keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+
+.profile-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-accent-secondary); /* Pink neon */
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    text-shadow: 0 0 8px rgba(255, 105, 180, 0.3);
+}
+
+.profile-bio {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-body); /* Abu-abu semi-transparan */
+    margin: 0 auto;
+}
+
+/* --- Badges / Tech Stack Section (Pills) --- */
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 32px;
+}
+
+.badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: rgba(255, 232, 156, 0.85);
+    background: rgba(59, 7, 74, 0.2);
+    border: 1px solid rgba(255, 232, 156, 0.15); /* Bingkai tipis transparan */
+    padding: 6px 14px;
+    border-radius: 50px; /* Fully rounded / pill-shaped */
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.badge:hover {
+    background: rgba(255, 105, 180, 0.1);
+    border-color: var(--text-accent-secondary);
+    color: #fff;
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(255, 105, 180, 0.2);
+}
+
+.social-wrapper {
+    animation: float 5s ease-in-out infinite;
+    display: flex;
+    flex-direction: column;
+    gap: 16px; /* Menambah jarak antar elemen */
+    margin-bottom: 0;
+}
+
+.socials-title {
+    margin-bottom: 8px; /* Memberi jarak lebih antara judul dan tombol */
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px;
+    border-radius: 50px; /* Fully rounded / pill-shaped */
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Social Buttons Specific Styles & Hover effects */
+.social-btn.instagram {
+    background: rgba(13, 5, 22, 0.8);
+    border: 1px solid rgba(255, 105, 180, 0.3); /* Transparent border */
+    color: #fff;
+}
+
+.social-btn.instagram:hover {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 39, 67, 0.4);
+}
+
+.social-btn.tiktok {
+    background: rgba(13, 5, 22, 0.8);
+    border: 1px solid rgba(255, 232, 156, 0.25); /* Transparent border */
+    color: #fff;
+}
+
+.social-btn.tiktok:hover {
+    background: #000;
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow:
+        -3px -3px 8px rgba(0, 242, 234, 0.6),
+        3px 3px 8px rgba(254, 44, 85, 0.6);
+}
+
+.social-btn:active {
+    transform: scale(0.98);
+}
+
+.btn-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.svg-icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s ease;
+}
+
+.social-btn:hover .svg-icon {
+    transform: scale(1.15) rotate(-5deg);
+}
+
+/* --- CTA Button - View Resume --- */
+.profile-actions {
+    margin-top: 10px;
+}
+
+.cta-btn {
+    display: block;
+    text-decoration: none;
+    border-radius: 50px;
+    padding: 1px; /* To make glowing gradient border */
+    background: linear-gradient(135deg, #8d0eba, #ff69b4); /* Neon purple/pink border flow */
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(141, 14, 186, 0.2);
+}
+
+.cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: rgba(8, 2, 13, 0.95); /* Latar belakang transparan gelap */
+    padding: 14px 28px;
+    border-radius: 49px;
+    transition: all 0.3s ease;
+}
+
+.cta-text {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #fff;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.svg-icon-cta {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: #ff69b4; /* Pink accent */
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.3s ease, transform 0.3s ease;
+}
+
+/* Hover effects for CTA */
+.cta-btn:hover {
+    box-shadow: 0 8px 25px var(--neon-purple-glow);
+    transform: translateY(-2px);
+}
+
+.cta-btn:hover .cta-inner {
+    /* Gradasi ungu tua royal on hover as per Interactive/Buttons styling */
+    background: linear-gradient(135deg, var(--btn-grad-start), var(--btn-grad-end));
+}
+
+.cta-btn:hover .svg-icon-cta {
+    stroke: var(--text-accent-primary); /* Turn gold on hover */
+    transform: translateY(-1px);
+}
+
+/* --- Transition Fade Out --- */
+.fade-out {
+    animation: fadeOut 0.5s ease-out forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+    }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+
+    .profile-card {
+        padding: 30px 20px;
+    }
+
+    .profile-name {
+        font-size: 1.8rem;
+    }
+
+    .profile-title {
+        font-size: 0.85rem;
+    }
+
+    .profile-bio {
+        font-size: 0.88rem;
+    }
+}
